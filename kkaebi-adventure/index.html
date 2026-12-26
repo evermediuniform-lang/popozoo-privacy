@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>개인정보처리방침 · Privacy Policy — 깨비 어드벤처 3D (Kkaebi Adventure 3D)</title>
+<!--
+  개인정보처리방침 (한국어/English) — Google Play 정책 준수용
+  · 적용 대상: 모바일 게임 깨비 어드벤처 3D (Kkaebi Adventure 3D, com.evermedi.kkaebiadventure)
+  · 게시 위치: 공개 GitHub Pages popozoo-privacy 저장소의 kkaebi-adventure/index.html
+    → https://evermediuniform-lang.github.io/popozoo-privacy/kkaebi-adventure/
+  · Play Console > 앱 콘텐츠 > 개인정보처리방침 에 위 주소를 입력하세요. (로그인 없이 열려야 함)
+  · v1.0.0 (2026-12-27 최초 작성): 회원가입·계정 없음. 게임 기록은 기기 안(ConfigFile)에만 저장.
+    Google AdMob SDK(Poing Studios Godot AdMob v5.1.0) 포함 — 현재는 Google 공식 샘플 TEST 광고 단위로
+    동작하는 테스트 단계(수익 0 · "Test Ad" 표시). 상단 배너 1개 + 이용자가 직접 누르는 선택형 보상형 1개
+    (「광고 보고 코인+100」 → [광고 보기])만 표시. 강제 전면광고 없음. 인앱결제 없음. 자체 서버·로그인·랭킹 없음.
+    실광고 ID 발급·전환 시 시행일과 내용을 갱신할 것.
+-->
+<style>
+  :root {
+    --bg0: #fff6e8; --card: #fffdf8; --ink: #2b2218; --muted: #7d6c58;
+    --line: rgba(190, 128, 70, .22); --accent: #e9643e; --accent-2: #c4502e; --soft: rgba(255, 205, 150, .25);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 14px 60px;
+    font-family: 'Jua', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background:
+      radial-gradient(circle at 84% 4%, #ffeccf 0%, rgba(255,236,207,0) 46%),
+      radial-gradient(circle at 8% 100%, #ffc39a 0%, rgba(255,195,154,0) 48%),
+      linear-gradient(180deg, #fff7ea 0%, #ffe6c4 54%, #f9c9a0 100%);
+    color: var(--ink); line-height: 1.72; font-size: 15px; min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .card {
+    background: linear-gradient(180deg, rgba(255,253,248,.99), rgba(255,247,236,.99));
+    border: 2px solid #fff; border-radius: 26px;
+    padding: 28px 26px; box-shadow: 0 18px 50px rgba(110, 60, 20, .26), 0 3px 0 #eed7b4;
+  }
+  .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .brand { font-weight: 400; font-size: 20px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  .lang-btns { display: flex; gap: 8px; }
+  .lang-btns button {
+    min-height: 40px; padding: 0 14px; border-radius: 12px; border: 2px solid #f0d3a8;
+    background: #fff4dc; color: #5b3d1b; font-family: inherit; font-size: 14px; cursor: pointer;
+  }
+  .lang-btns button.on { background: var(--accent); border-color: var(--accent); color: #fff8ea; }
+  h1 { font-size: 28px; margin: 6px 0 4px; line-height: 1.3; color: #4a2c0c; font-weight: 400; letter-spacing: -0.5px; }
+  .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  .meta b { color: var(--accent-2); font-weight: 400; }
+  h2 { font-size: 19px; margin: 26px 0 8px; padding-top: 14px; border-top: 1.5px dashed rgba(200, 140, 80, .4); color: var(--accent); font-weight: 400; }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  a { color: #b23a12; word-break: break-all; }
+  code { background: rgba(190, 128, 70, .14); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+  .note {
+    background: var(--soft); border: 1.5px solid rgba(233, 100, 62, .22); border-radius: 14px;
+    padding: 12px 14px; font-size: 13.5px; margin: 14px 0 4px; color: #6b3a12;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 13.5px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(255, 205, 150, .3); font-weight: 400; color: #7a3a10; }
+  .hidden { display: none; }
+  @media (max-width: 560px) { .card { padding: 20px 15px; } h1 { font-size: 23px; } body { padding: 18px 10px 40px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<div class="top">
+<div class="brand">🏝️ 깨비 어드벤처 3D / Kkaebi Adventure 3D</div>
+<div class="lang-btns">
+<button type="button" id="btnKo">한국어</button>
+<button type="button" id="btnEn">English</button>
+</div>
+</div>
+
+<!-- ============================================================ 한국어 -->
+<section id="ko">
+<h1>개인정보처리방침</h1>
+<div class="meta">시행일: 2026년 12월 27일 · 적용 대상: 모바일 게임 <b>깨비 어드벤처 3D</b> · 패키지명 <code>com.evermedi.kkaebiadventure</code></div>
+
+<p>Kkaebi Ent.(이하 "회사")는 이용자의 개인정보를 중요하게 생각하며, 「개인정보 보호법」 및 Google Play 정책을 준수합니다. 본 개인정보처리방침은 회사가 제공하는 모바일 게임 <b>깨비 어드벤처 3D</b>(<code>com.evermedi.kkaebiadventure</code>, 이하 "앱")에 적용됩니다.</p>
+
+<h2>1. 수집하는 정보</h2>
+<table>
+<tr><th>구분</th><th>내용</th><th>저장/처리 위치</th></tr>
+<tr><td>회원가입 정보</td><td>앱은 회원가입과 로그인이 없으며 이름·이메일·전화번호 등 개인을 식별하는 정보를 직접 수집하지 않습니다. 게임을 처음 시작할 때 화면에 보여 줄 <b>도깨비 이름(닉네임, 한글·영문·숫자 2~6글자)</b>을 한 번 입력하며, 이 이름은 기기 안에만 저장되어 화면 표시용으로만 쓰입니다.</td><td><b>기기에만 저장</b></td></tr>
+<tr><td>게임 진행 정보</td><td>도깨비 이름(닉네임), 선택한 친구(깨비·구미·차사·키츠네·스노우·바스), 모은 별조각(0~20)·코인·하트, 구름가오리 탈것 해금 여부, 바위 거인 처치·등대 점등 여부, 도감 카드 해금 목록, 조작 튜토리얼 진행·자동(AUTO) 설정 등 게임 진행 상태</td><td><b>기기에만 저장</b> (앱 내부 저장 파일 · 앱을 삭제하거나 앱 데이터를 지우면 즉시 삭제)</td></tr>
+<tr><td>광고 관련 정보</td><td><b>이 버전(v1.0.0)에는 Google AdMob 광고 SDK가 포함되어 있습니다.</b> 현재는 Google이 제공하는 <b>테스트 광고 단위</b>로 동작하는 테스트 단계여서 수익이 발생하지 않으며, "Test Ad" 표시가 붙은 테스트 배너·보상형 광고만 게재됩니다. 광고를 요청할 때 Google은 <b>광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보</b> 등을 수집·이용할 수 있습니다. 앱은 <code>com.google.android.gms.permission.AD_ID</code>(광고 ID) 권한을 선언합니다.</td><td>Google AdMob SDK (Google LLC) — 기기 밖(Google 서버)에서 처리</td></tr>
+<tr><td>결제 정보</td><td><b>현재 버전에는 인앱결제가 없습니다.</b> 코인은 게임을 진행해 모으는 게임 내 재화일 뿐, 현금 결제가 아닙니다.</td><td>—</td></tr>
+<tr><td>온라인 기능</td><td><b>현재 버전은 회사의 서버와 통신하지 않으며</b>, 계정 로그인·클라우드 저장·온라인 랭킹·친구 대전 기능이 없습니다. 인터넷 연결은 광고(Google AdMob) 요청에만 쓰입니다.</td><td>현재 해당 없음</td></tr>
+</table>
+<p class="note">앱의 별조각·코인·도깨비불·도감 카드는 게임을 진행하기 위한 <b>게임 내 요소</b>입니다. 현금·실물과 교환되지 않으며, 현금을 걸거나 환전·양도할 수 없습니다. 확률형 아이템은 없습니다.</p>
+
+<h2>2. 수집 정보의 이용 목적</h2>
+<ul>
+<li>게임 기능 제공 및 진행 상황 저장(별조각·코인·하트·친구·탈것·도감·설정)</li>
+<li>바람섬 탐험·전투·보스·구름가오리 비행 진행 처리와 도감 카드 해금</li>
+<li>화면 상단 배너 광고 게재, 그리고 이용자가 <b>「광고 보고 코인+100」 → [광고 보기]</b> 버튼을 직접 눌렀을 때 보상형 광고를 표시하고 시청 확인 후 코인 지급</li>
+<li>동의한 지역의 맞춤형 광고 제공, 광고 빈도 제한 및 부정 사용 방지</li>
+</ul>
+
+<h2>3. 광고(Google AdMob) 및 동의</h2>
+<p>이 버전(v1.0.0)에는 Google AdMob 광고 SDK(Poing Studios Godot AdMob 플러그인 v5.1.0, GMA Next-Gen SDK)가 포함되어 있습니다. 현재는 Google 공식 <b>테스트 광고 단위</b>로 동작해 실제 광고 수익이 발생하지 않으며 테스트 광고만 표시됩니다. 실제 광고 단위로 전환하는 시점에 이 방침의 내용과 시행일을 갱신합니다.</p>
+<p>앱이 표시하는 광고는 <b>화면 상단 배너 광고 1개</b>와 <b>이용자가 직접 누르는 선택형 보상형 광고 1개</b>(HUD 「광고 보고 코인+100」 → [광고 보기])뿐입니다. 판 사이에 자동으로 뜨는 <b>강제 전면광고는 넣지 않습니다.</b> 광고가 게재되는 동안 Google은 광고 게재를 위해 광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보 등을 수집·이용할 수 있습니다.</p>
+<ul>
+<li>Google 개인정보처리방침: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+<li>Google 광고 설정(맞춤 광고 끄기): <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
+<li>Google이 파트너 사이트·앱에서 사용하는 정보: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></li>
+</ul>
+<p>유럽경제지역(EEA)·영국 등 동의가 필요한 지역에서는 앱 시작 시 Google UMP 동의 양식을 표시하며, 동의하지 않아도 게임은 정상적으로 이용할 수 있습니다(이 경우 비개인화 광고가 표시됩니다). 기기 설정에서 광고 ID를 재설정하거나 삭제할 수도 있습니다.</p>
+
+<h2>4. 제3자 제공 및 처리 위탁</h2>
+<p>회사는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 회사는 자체 서버나 외부 데이터베이스를 운영하지 않으며, 게임 기록은 기기에만 저장됩니다. 앱 배포와 광고 게재를 위해 다음 서비스가 이용됩니다.</p>
+<ul>
+<li>Google Play (Google LLC) — 앱 배포</li>
+<li>Google AdMob (Google LLC) — 광고 게재(상단 배너 · 이용자가 선택한 보상형 광고) 및 광고 관련 정보 처리</li>
+</ul>
+<p>법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 관련 법령에 따라 제공될 수 있습니다.</p>
+
+<h2>5. 아동의 개인정보</h2>
+<p>본 앱은 만 13세 미만 아동을 주 대상으로 하지 않습니다(Google Play "Designed for Families" 대상 아님). 앱은 회원가입과 개인정보 입력 칸이 없으며(도깨비 이름은 게임 화면 표시용 닉네임입니다), 회사는 만 13세 미만 아동의 개인정보를 알면서 수집하지 않습니다. 보호자가 아동의 정보가 수집되었다고 판단되는 경우 아래 문의처로 연락해 주시면 확인 후 지체 없이 삭제합니다.</p>
+
+<h2>6. 보관 기간 및 삭제 방법</h2>
+<ul>
+<li>게임 진행 정보는 <b>기기에만 저장</b>되며, 기기 설정 → 애플리케이션 → 깨비 어드벤처 3D → 저장공간 → 데이터 삭제, 또는 앱 삭제를 하면 즉시 삭제됩니다. 회사는 이 정보를 서버에 보관하지 않습니다.</li>
+<li>광고 관련 정보는 기기 설정 → Google → 광고 메뉴에서 광고 ID를 재설정·삭제할 수 있으며, Google의 정책에 따라 Google이 보관합니다.</li>
+<li>문의처로 삭제를 요청하는 경우 본인 확인 후 지체 없이, 늦어도 30일 이내 처리합니다.</li>
+</ul>
+
+<h2>7. 이용자의 권리</h2>
+<p>이용자는 언제든지 자신의 정보에 대한 열람·정정·삭제·처리 정지를 요청할 수 있고, 동의를 철회할 수 있습니다. 기기 설정 → Google → 광고 → 광고 맞춤설정 해제(또는 광고 ID 삭제)로 언제든지 맞춤형 광고를 끌 수 있으며, 앱 데이터 삭제·앱 삭제로 기기에 저장된 게임 기록을 바로 지울 수 있습니다.</p>
+
+<h2>8. 안전성 확보 조치</h2>
+<p>게임 진행 정보는 운영체제가 제공하는 앱 전용 저장 공간(기기 내부)에만 저장되며 회사의 서버로 전송되지 않습니다. 광고 요청 등 앱의 네트워크 통신은 HTTPS 등 암호화된 연결을 사용합니다.</p>
+
+<h2>9. 방침의 변경</h2>
+<p>본 방침이 변경되는 경우 이 페이지에 게시하고 시행일을 갱신합니다. 실제 광고 단위로의 전환, 로그인·클라우드 저장·랭킹 등 새로운 정보 처리가 추가되는 중요한 변경은 게임 내 공지 또는 스토어 설명을 통해 안내합니다.</p>
+
+<h2>10. 문의처</h2>
+<ul>
+<li>운영: Kkaebi Ent. (깨비 엔트)</li>
+<li>대표: 김효갑</li>
+<li>주소: 서울특별시 마포구 신수동 41-4 정주빌딩 201호</li>
+<li>이메일: <a href="mailto:evermediuniform@gmail.com">evermediuniform@gmail.com</a></li>
+</ul>
+</section>
+
+<!-- ============================================================ English -->
+<section id="en" class="hidden">
+<h1>Privacy Policy</h1>
+<div class="meta">Effective date: December 27, 2026 · Applies to: mobile game <b>Kkaebi Adventure 3D</b> · Package <code>com.evermedi.kkaebiadventure</code></div>
+
+<p>Kkaebi Ent. ("we", "us") respects your privacy and complies with applicable privacy laws and Google Play policies. This Privacy Policy applies to the mobile game <b>Kkaebi Adventure 3D</b> (<code>com.evermedi.kkaebiadventure</code>, the "App").</p>
+
+<h2>1. Information We Collect</h2>
+<table>
+<tr><th>Type</th><th>Details</th><th>Where it is stored / processed</th></tr>
+<tr><td>Account information</td><td>The App has no sign-up or login and does not directly collect names, email addresses, phone numbers or other identifiers. On first launch you enter a <b>dokkaebi name (nickname, 2–6 Korean/English letters or digits)</b> that is shown in-game; it is stored only on your device and used only for display.</td><td><b>Stored only on your device</b></td></tr>
+<tr><td>Game progress</td><td>Dokkaebi nickname, selected companion (Kkaebi, Gumi, Chasa, Kitsune, Snow, Bastet), collected star pieces (0–20), coins, hearts, Cloud Ray mount unlock, Rock Giant defeat / lighthouse lit status, unlocked codex cards, tutorial progress and AUTO setting</td><td><b>Stored only on your device</b> (in-app save file; deleted immediately when you uninstall the App or clear its data)</td></tr>
+<tr><td>Advertising data</td><td><b>This version (v1.0.0) includes the Google AdMob advertising SDK.</b> It currently runs with Google's <b>sample test ad units</b>, so no revenue is generated and only test ads labelled "Test Ad" are shown. When requesting ads, Google may collect and use your <b>advertising ID (device identifier), approximate device information and ad interaction data</b>. The App declares the <code>com.google.android.gms.permission.AD_ID</code> permission.</td><td>Google AdMob SDK (Google LLC) — processed off-device on Google servers</td></tr>
+<tr><td>Purchase data</td><td><b>This version has no in-app purchases.</b> Coins are in-game currency earned by playing; they are not a real-money payment.</td><td>—</td></tr>
+<tr><td>Online features</td><td><b>This version does not communicate with our servers</b> and has no account login, cloud save, online ranking or friend battles. Internet access is used only for ad requests (Google AdMob).</td><td>Not applicable today</td></tr>
+</table>
+<p class="note">Star pieces, coins, dokkaebi wisps and codex cards are <b>in-game elements</b>. They have no cash value, cannot be exchanged for money or goods, and cannot be bet, cashed out or transferred. There are no randomized items.</p>
+
+<h2>2. How We Use Information</h2>
+<ul>
+<li>To provide game features and save progress (star pieces, coins, hearts, companions, mount, codex, settings)</li>
+<li>To run Wind Island exploration, combat, boss fights and Cloud Ray flight and to unlock codex cards</li>
+<li>To display the top banner ad and, only when you tap <b>"Watch Ad for +100 Coins" → [Watch Ad]</b>, to show a rewarded ad and grant coins after verifying the view</li>
+<li>To deliver personalized ads where consent applies and to cap ad frequency and prevent abuse</li>
+</ul>
+
+<h2>3. Advertising (Google AdMob) and Consent</h2>
+<p>This version (v1.0.0) includes the Google AdMob SDK (Poing Studios Godot AdMob Plugin v5.1.0, GMA Next-Gen SDK). It currently runs with Google's official <b>test ad units</b>, so no real ad revenue is generated and only test ads are shown. We will update this policy and its effective date when we switch to live ad units.</p>
+<p>The App shows only <b>one top banner ad</b> and <b>one user-initiated rewarded ad</b> (HUD "Watch Ad for +100 Coins" → [Watch Ad]). There are <b>no forced interstitial ads</b>. While ads are served, Google may collect and use your advertising ID (device identifier), approximate device information and ad interaction data to deliver ads.</p>
+<ul>
+<li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+<li>Google Ads Settings (opt out of personalized ads): <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
+<li>How Google uses information from partner sites and apps: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></li>
+</ul>
+<p>Where consent is required (EEA, UK and similar regions), the App shows Google's UMP consent form on launch. You can still play without consenting; in that case non-personalized ads are shown. You can reset or delete your advertising ID in your device settings.</p>
+
+<h2>4. Sharing with Third Parties</h2>
+<p>We do not sell or share your personal information with third parties. We run no server or external database of our own; game records stay on your device. The following services are used for distribution and ad delivery.</p>
+<ul>
+<li>Google Play (Google LLC) — app distribution</li>
+<li>Google AdMob (Google LLC) — ad delivery (top banner and user-initiated rewarded ad) and processing of advertising data</li>
+</ul>
+<p>We may disclose information where required by law or valid legal process.</p>
+
+<h2>5. Children's Privacy</h2>
+<p>The App is not primarily directed to children under 13 (not enrolled in Google Play's "Designed for Families" program). The App has no sign-up and no personal-information input fields (the dokkaebi name is a display nickname). We do not knowingly collect personal information from children under 13. If a guardian believes a child's information has been collected, please contact us and we will delete it without undue delay after verification.</p>
+
+<h2>6. Retention and Deletion</h2>
+<ul>
+<li>Game progress is stored <b>on your device only</b>. On your device, go to Settings → Apps → Kkaebi Adventure 3D → Storage → Clear data, or uninstall the App, to delete it immediately. We do not keep it on any server.</li>
+<li>You can reset or delete your advertising ID in Settings → Google → Ads; advertising data is retained by Google according to Google's policies.</li>
+<li>You may request deletion by email; we will respond without undue delay and within 30 days after verifying your request.</li>
+</ul>
+
+<h2>7. Your Rights</h2>
+<p>You may request access to, correction of, deletion of, or restriction of processing of your information, and you may withdraw consent at any time. You can turn off ad personalization anytime in Settings → Google → Ads (or delete your advertising ID), and clear game data instantly by clearing app data or uninstalling the App.</p>
+
+<h2>8. Security</h2>
+<p>Game progress is stored only in the app's private storage provided by the operating system and is not sent to our servers. Network traffic such as ad requests uses encrypted connections (HTTPS).</p>
+
+<h2>9. Changes to This Policy</h2>
+<p>We will post any changes on this page and update the effective date. Material changes such as switching to live ad units or adding login, cloud save or ranking will be announced in-game or in the store description.</p>
+
+<h2>10. Contact</h2>
+<ul>
+<li>Operator: Kkaebi Ent.</li>
+<li>Representative: Kim Hyo-gab</li>
+<li>Address: 201 Jeongju Bldg, 41-4 Sinsu-dong, Mapo-gu, Seoul, Republic of Korea</li>
+<li>Email: <a href="mailto:evermediuniform@gmail.com">evermediuniform@gmail.com</a></li>
+</ul>
+</section>
+</div>
+</div>
+
+<script>
+(function () {
+  var ko = document.getElementById('ko'), en = document.getElementById('en');
+  var bKo = document.getElementById('btnKo'), bEn = document.getElementById('btnEn');
+  function show(lang) {
+    var isKo = lang !== 'en';
+    ko.classList.toggle('hidden', !isKo);
+    en.classList.toggle('hidden', isKo);
+    bKo.classList.toggle('on', isKo);
+    bEn.classList.toggle('on', !isKo);
+    document.documentElement.setAttribute('lang', isKo ? 'ko' : 'en');
+    document.title = isKo ? '개인정보처리방침 — 깨비 어드벤처 3D' : 'Privacy Policy — Kkaebi Adventure 3D';
+  }
+  bKo.onclick = function () { show('ko'); };
+  bEn.onclick = function () { show('en'); };
+  var q = (location.search.match(/[?&]lang=(ko|en)/) || [])[1];
+  var nav = (navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+  show(q || nav);
+})();
+</script>
+</body>
+</html>
