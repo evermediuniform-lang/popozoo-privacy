@@ -12,8 +12,8 @@
   · Play Console > 앱 콘텐츠 > 개인정보처리방침 에 위 주소를 입력하세요. (로그인 없이 열려야 함)
   · v1.0.0 (2026-12-28 최초 작성): 회원가입·로그인·개인정보 입력칸 없음. 게임 진행은 기기 안(localStorage)에만 저장.
     Google AdMob SDK(@capacitor-community/admob 8.5.1 · Google Mobile Ads) 포함 — kimshake89 개인 AdMob 계정의 실광고 단위로
-    화면 상단 적응형 배너 1개만 게재(노치·상태바 아래). 전면광고 0회 · 보상형 광고 없음. 인앱결제 없음.
-    자체 서버·온라인 랭킹·클라우드 저장·Google 로그인 없음 · 오프라인 동작(인터넷은 광고 요청에만 사용).
+    화면 상단 적응형 배너 1개만 게재(노치·상태바 아래) + 사용자가 직접 선택할 때만 보상형 광고(「이어서 하기」 · 「보상 2배」)를 재생. 전면 광고 0회 · 인앱결제 없음.
+    자체 서버·온라인 랭킹·클라우드 저장·Google 로그인 없음 · 오프라인 동작(인터넷은 광고 요청과 업데이트 확인에만 사용).
 -->
 <style>
   :root {
@@ -88,9 +88,9 @@
         <tr><th>구분</th><th>내용</th><th>저장/처리 위치</th></tr>
         <tr><td>회원가입 정보</td><td>앱은 회원가입과 로그인이 없으며 이름·이메일·전화번호 등 개인을 식별하는 정보를 직접 수집하지 않습니다. 앱 안에는 개인정보를 입력하는 칸이 없고, 설치하면 바로 플레이할 수 있습니다.</td><td>—</td></tr>
         <tr><td>게임 진행 정보</td><td>현재 장(제1~3장), 민화 족자에서 회수한 구슬 칸과 남은 구슬, 완성해 도감에 모은 민화(도감 1/6 등)와 다음에 이어서 할 장 등 게임 진행 상태</td><td><b>기기에만 저장</b> (앱 내부 <code>localStorage</code> · 앱을 삭제하거나 앱 데이터를 지우면 즉시 삭제)</td></tr>
-        <tr><td>광고 관련 정보</td><td><b>이 버전(v1.0.0)에는 Google AdMob 광고 SDK가 포함되어 있습니다.</b> 앱은 화면 상단(노치·상태바 아래)에 <b>배너 광고 1개</b>만 게재하며, 광고를 요청할 때 Google은 <b>광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보</b> 등을 수집·이용할 수 있습니다. 앱은 <code>com.google.android.gms.permission.AD_ID</code>(광고 ID) 권한과 <code>android.permission.INTERNET</code> 권한을 선언합니다.</td><td>Google AdMob SDK (Google LLC) — 기기 밖(Google 서버)에서 처리</td></tr>
+        <tr><td>광고 관련 정보</td><td><b>이 버전(v1.0.0)에는 Google AdMob 광고 SDK가 포함되어 있습니다.</b> 앱은 화면 상단(노치·상태바 아래)에 <b>배너 광고 1개</b>를 게재하며, 이용자가 직접 버튼을 누를 때만 <b>보상형 광고</b>(「이어서 하기」 · 「보상 2배」)를 재생합니다. 광고를 요청할 때 Google은 <b>광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보</b> 등을 수집·이용할 수 있습니다. 앱은 <code>com.google.android.gms.permission.AD_ID</code>(광고 ID) 권한과 <code>android.permission.INTERNET</code> 권한을 선언합니다.</td><td>Google AdMob SDK (Google LLC) — 기기 밖(Google 서버)에서 처리</td></tr>
         <tr><td>결제 정보</td><td><b>현재 버전에는 인앱결제가 없습니다.</b> 앱 안의 어떤 아이템도 현금으로 판매하지 않습니다.</td><td>—</td></tr>
-        <tr><td>온라인 기능</td><td><b>현재 버전은 회사의 서버와 통신하지 않으며</b>, 계정 로그인·클라우드 저장·온라인 랭킹·친구 대전 기능이 없습니다. 게임은 인터넷 없이 오프라인으로 동작하며, 인터넷 연결은 광고(Google AdMob) 요청에만 쓰입니다.</td><td>현재 해당 없음</td></tr>
+        <tr><td>온라인 기능</td><td><b>현재 버전은 회사의 서버와 통신하지 않으며</b>, 계정 로그인·클라우드 저장·온라인 랭킹·친구 대전 기능이 없습니다. 게임은 인터넷 없이 오프라인으로 동작하며, 인터넷 연결은 광고(Google AdMob) 요청과 강제 업데이트 확인에만 쓰입니다.</td><td>현재 해당 없음</td></tr>
       </table>
       <p class="note">앱의 수채 구슬·도깨비불·민화 그림·도감은 게임을 진행하기 위한 <b>게임 내 요소</b>입니다. 현금·실물과 교환되지 않으며, 현금을 걸거나 환전·양도할 수 없습니다. 확률형 아이템은 없습니다.</p>
 
@@ -98,12 +98,13 @@
       <ul>
         <li>게임 기능 제공 및 진행 상황 저장(현재 장·회수한 구슬·완성한 민화 도감)</li>
         <li>32×32 수채 구슬 회수 퍼즐 진행, 100% 회수 보상(황금 도장·도감 수집) 처리</li>
-        <li>화면 상단 배너 광고 게재, 동의한 지역의 맞춤형 광고 제공, 광고 빈도 제한 및 부정 사용 방지</li>
+        <li>화면 상단 배너 광고 게재, 이용자가 선택한 보상형 광고(이어서 하기 · 보상 2배) 제공, 동의한 지역의 맞춤형 광고 제공, 광고 빈도 제한 및 부정 사용 방지</li>
+        <li>앱 버전 확인(강제 업데이트 안내 — 버전 번호만 조회하며 개인정보를 보내지 않습니다)</li>
       </ul>
 
       <h2>3. 광고(Google AdMob) 및 동의</h2>
-      <p>이 버전(v1.0.0)에는 Google AdMob 광고 SDK(Capacitor AdMob 플러그인 8.5.1, Google Mobile Ads SDK)가 포함되어 있으며, 회사(김효갑 · Kkaebi Ent.)가 발급받은 AdMob 광고 단위로 <b>화면 상단 배너 광고 1개</b>만 게재합니다. 배너는 상태바·노치(디스플레이 컷아웃) 안전 영역 아래에 배치되며 게임 조작 화면과 겹치지 않습니다.</p>
-      <p>앱은 <b>판이 끝날 때 자동으로 뜨는 전면광고를 넣지 않습니다(0회).</b> 보상형 광고도 사용하지 않습니다. 광고가 게재되는 동안 Google은 광고 게재를 위해 광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보 등을 수집·이용할 수 있습니다.</p>
+      <p>이 버전(v1.0.0)에는 Google AdMob 광고 SDK(Capacitor AdMob 플러그인 8.5.1, Google Mobile Ads SDK)가 포함되어 있으며, 회사(김효갑 · Kkaebi Ent.)가 발급받은 AdMob 광고 단위로 <b>화면 상단 배너 광고 1개</b>와 <b>이용자가 직접 선택하는 보상형 광고</b>만 게재합니다. 배너는 상태바·노치(디스플레이 컷아웃) 안전 영역 아래에 배치되며 게임 조작 화면과 겹치지 않습니다.</p>
+      <p>앱은 <b>판이 끝날 때 자동으로 뜨는 전면광고를 넣지 않습니다(0회).</b> 보상형 광고는 이용자가 「이어서 하기」 또는 「보상 2배」 버튼을 누를 때만 재생되며, 광고를 끝까지 보면 각각 막힌 슬롯을 비우는 구미호 구조대(이어서 하기), 완성 보상 코인 2배(보상 2배)가 주어집니다. 광고가 게재되는 동안 Google은 광고 게재를 위해 광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보 등을 수집·이용할 수 있습니다.</p>
       <ul>
         <li>Google 개인정보처리방침: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
         <li>Google 광고 설정(맞춤 광고 끄기): <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
@@ -115,7 +116,8 @@
       <p>회사는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 회사는 자체 서버나 외부 데이터베이스를 운영하지 않으며, 게임 기록은 기기에만 저장됩니다. 앱 배포와 광고를 위해 다음 서비스가 이용됩니다.</p>
       <ul>
         <li>Google Play (Google LLC) — 앱 배포</li>
-        <li>Google AdMob (Google LLC) — 화면 상단 배너 광고 표시</li>
+        <li>Google AdMob (Google LLC) — 화면 상단 배너 광고 및 보상형 광고 표시</li>
+        <li>Google Play 스토어(업데이트 이동) — 강제 업데이트 안내 시 스토어 페이지 열기</li>
       </ul>
       <p>법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 관련 법령에 따라 제공될 수 있습니다.</p>
 
@@ -159,9 +161,9 @@
         <tr><th>Type</th><th>Details</th><th>Where it is stored / processed</th></tr>
         <tr><td>Account information</td><td>The App has no sign-up or sign-in and does not directly collect names, email addresses, phone numbers or other identifiers. There are no fields for entering personal information; you can play right after installing.</td><td>—</td></tr>
         <tr><td>Game progress</td><td>Current chapter (Chapters 1–3), watercolor beads collected from the scroll and beads remaining, paintings completed into the Gallery (e.g. 1/6), the chapter to continue with, and other progress state</td><td><b>Stored only on your device</b> (in-app <code>localStorage</code>; deleted immediately when you uninstall the App or clear its data)</td></tr>
-        <tr><td>Advertising data</td><td><b>This version (v1.0.0) includes the Google AdMob advertising SDK.</b> The App shows only <b>one banner ad</b> at the top of the screen (below the status bar / notch). When an ad is requested, Google may collect and use your <b>advertising ID (device identifier), approximate device information, and ad interaction data</b>. The App declares the <code>com.google.android.gms.permission.AD_ID</code> and <code>android.permission.INTERNET</code> permissions.</td><td>Google AdMob SDK (Google LLC) — processed off-device on Google servers</td></tr>
+        <tr><td>Advertising data</td><td><b>This version (v1.0.0) includes the Google AdMob advertising SDK.</b> The App shows <b>one banner ad</b> at the top of the screen (below the status bar / notch) and plays a <b>rewarded ad</b> («Continue» · «Double Reward») only when you tap the button yourself. When an ad is requested, Google may collect and use your <b>advertising ID (device identifier), approximate device information, and ad interaction data</b>. The App declares the <code>com.google.android.gms.permission.AD_ID</code> and <code>android.permission.INTERNET</code> permissions.</td><td>Google AdMob SDK (Google LLC) — processed off-device on Google servers</td></tr>
         <tr><td>Purchase data</td><td><b>This version has no in-app purchases.</b> Nothing in the App is sold for real money.</td><td>—</td></tr>
-        <tr><td>Online features</td><td><b>This version does not communicate with our servers</b> and has no account login, cloud save, online ranking or friend battles. The game works offline; an internet connection is used only to request ads (Google AdMob).</td><td>Not applicable today</td></tr>
+        <tr><td>Online features</td><td><b>This version does not communicate with our servers</b> and has no account login, cloud save, online ranking or friend battles. The game works offline; an internet connection is used only to request ads (Google AdMob) and to check the app version for update notices.</td><td>Not applicable today</td></tr>
       </table>
       <p class="note">Watercolor beads, dokkaebi fires, minhwa paintings and the Gallery are <b>in-game elements</b>. They have no cash value, cannot be exchanged for money or goods, and cannot be bet, cashed out or transferred. There are no randomized items.</p>
 
@@ -169,12 +171,13 @@
       <ul>
         <li>To provide game features and save progress (current chapter, collected beads, completed paintings in the Gallery)</li>
         <li>To run the 32×32 watercolor bead collection puzzle and process 100% completion rewards (golden stamp · Gallery collection)</li>
-        <li>To serve the top banner ad, provide personalized ads where consented, limit ad frequency and prevent abuse</li>
+        <li>To serve the top banner ad and the rewarded ads the user chooses (Continue · Double Reward), provide personalized ads where consented, limit ad frequency and prevent abuse</li>
+        <li>To check the app version for forced-update notices (reads only the version number; sends no personal data)</li>
       </ul>
 
       <h2>3. Advertising (Google AdMob) and Consent</h2>
-      <p>This version (v1.0.0) includes the Google AdMob advertising SDK (Capacitor AdMob plugin 8.5.1, Google Mobile Ads SDK) and serves only <b>one banner ad at the top of the screen</b> using an AdMob ad unit issued to the developer (김효갑 · Kkaebi Ent.). The banner is placed below the status bar / display cutout safe area and does not overlap the game controls.</p>
-      <p>The App has <b>no forced interstitial ads (0 times)</b> and does not use rewarded ads. While an ad is displayed, Google may collect and use advertising ID (device identifier), approximate device information and ad interaction data.</p>
+      <p>This version (v1.0.0) includes the Google AdMob advertising SDK (Capacitor AdMob plugin 8.5.1, Google Mobile Ads SDK) and serves only <b>one banner ad at the top of the screen</b> and <b>rewarded ads the user chooses to watch</b> using AdMob ad units issued to the developer (김효갑 · Kkaebi Ent.). The banner is placed below the status bar / display cutout safe area and does not overlap the game controls.</p>
+      <p>The App has <b>no forced interstitial ads (0 times)</b>. Rewarded ads play only when the user taps «Continue» or «Double Reward»; after watching to the end, the user receives the rescue sweep that frees blocked slots (Continue) or double the clear-reward coins (Double Reward), respectively. While an ad is displayed, Google may collect and use advertising ID (device identifier), approximate device information and ad interaction data.</p>
       <ul>
         <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
         <li>Google Ads Settings (opt out of personalized ads): <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
@@ -186,7 +189,8 @@
       <p>We do not sell or provide personal information to third parties. We do not operate our own servers or external databases; game records are stored only on your device. The following services are used for app distribution and advertising.</p>
       <ul>
         <li>Google Play (Google LLC) — app distribution</li>
-        <li>Google AdMob (Google LLC) — top banner advertising</li>
+        <li>Google AdMob (Google LLC) — top banner advertising and rewarded ads</li>
+        <li>Google Play Store (update navigation) — opens the store page when a forced update is announced</li>
       </ul>
       <p>Information may be provided where required by law through lawful procedures such as a request from an investigative authority.</p>
 
@@ -231,7 +235,7 @@
     bKo.classList.toggle('on', isKo);
     bEn.classList.toggle('on', !isKo);
     document.documentElement.setAttribute('lang', isKo ? 'ko' : 'en');
-    document.title = isKo ? '개인정보처리방침 — 깨비 민화 퍼즐: 잃어버린 그림' : 'Privacy Policy — Kkaebi Minhwa Puzzle: The Lost Painting';
+    document.title = isKo ? '개인정보처리방침 — 깨비 블록: 클래식 퍼즐' : 'Privacy Policy — Kkaebi Block: Classic Puzzle';
   }
   bKo.onclick = function () { show('ko'); };
   bEn.onclick = function () { show('en'); };
