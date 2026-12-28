@@ -90,7 +90,7 @@
         <tr><th>구분</th><th>내용</th><th>저장/처리 위치</th></tr>
         <tr><td>회원가입 정보</td><td>앱은 회원가입과 로그인이 없으며 이름·이메일·전화번호 등 개인을 식별하는 정보를 직접 수집하지 않습니다. 앱 안에는 개인정보를 입력하는 칸이 없고, 설치하면 바로 플레이할 수 있습니다.</td><td>—</td></tr>
         <tr><td>게임 진행 정보</td><td>모드별 최고 점수(8×8 놓기 · 낙하 블록), 모드별 기기 내 TOP 100 기록(점수·깬 줄·콤보·도깨비불·날짜), 마지막으로 고른 모드, 모드별 플레이 횟수, 효과음·배경음악·진동 설정, 업데이트 안내의 "나중에" 선택 여부 등 게임 진행 상태</td><td><b>기기에만 저장</b> (앱 내부 <code>localStorage</code> · 앱을 삭제하거나 앱 데이터를 지우면 즉시 삭제)</td></tr>
-        <tr><td>광고 관련 정보</td><td><b>이 버전(v2.0.x)에는 Google AdMob 광고 SDK가 포함되어 있습니다.</b> 앱은 화면 상단(상태바·노치 안전 영역 아래)에 <b>배너 광고 1개</b>만 게재하며, 광고를 요청할 때 Google은 <b>광고 ID(기기 식별자)</b>와 <b>비식별 진단 정보</b>(대략적인 기기 정보·네트워크 정보·광고 상호작용 정보 등)를 수집·이용할 수 있습니다. 앱은 <code>com.google.android.gms.permission.AD_ID</code>(광고 ID) 권한과 <code>android.permission.INTERNET</code> 권한을 선언합니다.</td><td>Google AdMob SDK (Google LLC) — 기기 밖(Google 서버)에서 처리</td></tr>
+        <tr><td>광고 관련 정보</td><td><b>이 버전(v2.0.x)에는 Google AdMob 광고 SDK가 포함되어 있습니다.</b> 앱은 화면 상단(상태바·노치 안전 영역 아래)에 <b>배너 광고 1개</b>만 게재하며, 광고를 요청할 때 Google은 <b>광고 식별자(광고 ID · 기기 식별자)</b>와 <b>비식별 진단 정보</b>(대략적인 기기 정보·네트워크 정보·광고 상호작용 정보 등)를 수집·이용할 수 있습니다. 앱은 <code>com.google.android.gms.permission.AD_ID</code>(광고 ID) 권한과 <code>android.permission.INTERNET</code> 권한을 선언합니다.</td><td>Google AdMob SDK (Google LLC) — 기기 밖(Google 서버)에서 처리</td></tr>
         <tr><td>결제 정보</td><td><b>현재 버전에는 인앱결제가 없습니다.</b> 앱 안의 어떤 아이템도 현금으로 판매하지 않습니다.</td><td>—</td></tr>
         <tr><td>온라인 기능</td><td><b>현재 버전은 회사의 서버와 통신하지 않으며</b>, 계정 로그인·클라우드 저장·온라인 랭킹·친구 대전 기능이 없습니다. TOP 100 랭킹은 이 기기 안에만 저장되는 기록표입니다. 게임은 인터넷 없이 오프라인으로 동작하며, 인터넷 연결은 광고(Google AdMob) 요청과 새 버전 확인(공개 버전 정보 파일 조회 · 개인정보 전송 없음)에만 쓰입니다.</td><td>현재 해당 없음</td></tr>
       </table>
@@ -106,7 +106,7 @@
 
       <h2>3. 광고(Google AdMob) 및 동의</h2>
       <p>이 버전(v2.0.x)에는 Google AdMob 광고 SDK(Capacitor AdMob 플러그인, Google Mobile Ads SDK)가 포함되어 있으며, 회사(김효갑 · Kkaebi Ent.)가 발급받은 AdMob 광고 단위로 <b>화면 상단 배너 광고 1개</b>만 게재합니다. 배너는 상태바·노치(디스플레이 컷아웃) 안전 영역 아래에 배치되며 게임 조작 화면과 겹치지 않습니다.</p>
-      <p>앱은 <b>판이 끝날 때 자동으로 뜨는 전면광고를 넣지 않습니다(0회).</b> 이 버전에는 보상형 광고도 없습니다. 광고가 게재되는 동안 Google은 광고 게재를 위해 광고 ID(기기 식별자)·비식별 진단 정보(대략적인 기기 정보, 네트워크 정보, 광고 상호작용 정보 등)를 수집·이용할 수 있습니다.</p>
+      <p>앱은 <b>판이 끝날 때 자동으로 뜨는 전면광고를 넣지 않습니다(0회).</b> 이 버전에는 보상형 광고도 없습니다. 광고가 게재되는 동안 Google은 광고 게재를 위해 광고 식별자(광고 ID · 기기 식별자)·비식별 진단 정보(대략적인 기기 정보, 네트워크 정보, 광고 상호작용 정보 등)를 수집·이용할 수 있습니다.</p>
       <ul>
         <li>Google 개인정보처리방침: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
         <li>Google 광고 설정(맞춤 광고 끄기): <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
