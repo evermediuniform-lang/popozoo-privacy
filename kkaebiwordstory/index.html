@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>개인정보처리방침 · Privacy Policy — 깨비 낱말 퍼즐: 읽어주는 옛 이야기 보따리 (Kkaebi Word Puzzle)</title>
+<!--
+  개인정보처리방침 (한국어/English) — Google Play 정책 준수용
+  · 적용 대상: 모바일 게임 깨비 낱말 퍼즐: 읽어주는 옛 이야기 보따리 (Kkaebi Word Puzzle, 구. 깨비 동화 낱말록 · com.evermedi.kkaebiwordstory)
+  · 게시 위치: 공개 GitHub Pages popozoo-privacy 저장소의 kkaebiwordstory/index.html
+    → https://evermediuniform-lang.github.io/popozoo-privacy/kkaebiwordstory/
+  · Play Console > 앱 콘텐츠 > 개인정보처리방침 에 위 주소를 입력하세요. (로그인 없이 열려야 함)
+  · v1.0.0 (2026-12-29 최초 작성):
+    - 선택적 Google 로그인(Google OAuth · Supabase Auth PKCE)과 게스트(익명) 세션 → Supabase(서울 리전) 클라우드 저장.
+      저장 항목: 닉네임, 별조각, 완료한 판(1-1~10-5), 30일 출석 날짜, 소리 설정, 마지막으로 본 편.
+      Google 로그인을 하지 않아도 게스트로 모든 기능을 이용할 수 있습니다.
+    - 게임 진행·프로필은 기기 안(localStorage)에도 저장되며, 인터넷이 없거나 오프라인이면 로컬 모드로 동작합니다.
+    - Google AdMob SDK(@capacitor-community/admob 8.5.1 · Google Mobile Ads) 포함 — 화면 상단 배너 1개 + 이용자가 직접 선택할 때만
+      보상형 광고(「힌트 +1」 · 「보상 2배」)를 재생. 전면 광고 0회 · 인앱결제 없음 · 온라인 랭킹 없음.
+    - 업데이트 확인용 정적 JSON(GitHub Pages) 조회와 「다른 깨비 게임」 홍보 바(자사 게임 목록 JSON) 조회 — 개인정보를 보내지 않음.
+-->
+<style>
+  :root {
+    --bg0: #fff6e8; --card: #fffdf8; --ink: #2b2218; --muted: #7d6c58;
+    --line: rgba(190, 128, 70, .22); --accent: #e9643e; --accent-2: #c4502e; --soft: rgba(255, 205, 150, .25);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 14px 60px;
+    font-family: 'Jua', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background:
+      radial-gradient(circle at 84% 4%, #ffeccf 0%, rgba(255,236,207,0) 46%),
+      radial-gradient(circle at 8% 100%, #ffc39a 0%, rgba(255,195,154,0) 48%),
+      linear-gradient(180deg, #fff7ea 0%, #ffe6c4 54%, #f9c9a0 100%);
+    color: var(--ink); line-height: 1.72; font-size: 15px; min-height: 100vh;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .card {
+    background: linear-gradient(180deg, rgba(255,253,248,.99), rgba(255,247,236,.99));
+    border: 2px solid #fff; border-radius: 26px;
+    padding: 28px 26px; box-shadow: 0 18px 50px rgba(110, 60, 20, .26), 0 3px 0 #eed7b4;
+  }
+  .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .brand { font-weight: 400; font-size: 20px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  .lang-btns { display: flex; gap: 8px; }
+  .lang-btns button {
+    min-height: 40px; padding: 0 14px; border-radius: 12px; border: 2px solid #f0d3a8;
+    background: #fff4dc; color: #5b3d1b; font-family: inherit; font-size: 14px; cursor: pointer;
+  }
+  .lang-btns button.on { background: var(--accent); border-color: var(--accent); color: #fff8ea; }
+  h1 { font-size: 28px; margin: 6px 0 4px; line-height: 1.3; color: #4a2c0c; font-weight: 400; letter-spacing: -0.5px; }
+  .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
+  .meta b { color: var(--accent-2); font-weight: 400; }
+  h2 { font-size: 19px; margin: 26px 0 8px; padding-top: 14px; border-top: 1.5px dashed rgba(200, 140, 80, .4); color: var(--accent); font-weight: 400; }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  a { color: #b23a12; word-break: break-all; }
+  code { background: rgba(190, 128, 70, .14); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+  .note {
+    background: var(--soft); border: 1.5px solid rgba(233, 100, 62, .22); border-radius: 14px;
+    padding: 12px 14px; font-size: 13.5px; margin: 14px 0 4px; color: #6b3a12;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 13.5px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(255, 205, 150, .3); font-weight: 400; color: #7a3a10; }
+  .hidden { display: none; }
+  @media (max-width: 560px) { .card { padding: 20px 15px; } h1 { font-size: 23px; } body { padding: 18px 10px 40px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="top">
+      <div class="brand">📖 깨비 낱말 퍼즐: 읽어주는 옛 이야기 보따리 / Kkaebi Word Puzzle</div>
+      <div class="lang-btns">
+        <button type="button" id="btnKo">한국어</button>
+        <button type="button" id="btnEn">English</button>
+      </div>
+    </div>
+
+    <!-- ============================================================ 한국어 -->
+    <section id="ko">
+      <h1>개인정보처리방침</h1>
+      <div class="meta">시행일: 2026년 12월 29일 · 적용 대상: 모바일 게임 <b>깨비 낱말 퍼즐: 읽어주는 옛 이야기 보따리</b> · 패키지명 <code>com.evermedi.kkaebiwordstory</code></div>
+
+      <p>Kkaebi Ent.(이하 "회사")는 이용자의 개인정보를 중요하게 생각하며, 「개인정보 보호법」 및 Google Play 정책을 준수합니다. 본 개인정보처리방침은 회사가 제공하는 모바일 게임 <b>깨비 낱말 퍼즐: 읽어주는 옛 이야기 보따리</b>(<code>com.evermedi.kkaebiwordstory</code>, 이하 "앱")에 적용됩니다.</p>
+
+      <h2>1. 수집하는 정보</h2>
+      <table>
+        <tr><th>구분</th><th>내용</th><th>저장/처리 위치</th></tr>
+        <tr><td>회원가입 정보</td><td>앱은 별도 회원가입이 없습니다. 첫 화면에서 <b>[G Google 로그인]</b>을 선택하면 Google 계정으로 로그인하며, 이때 <b>Google 계정 식별자(이메일·계정 ID)</b>가 Google을 통해 회사에 전달되어 로그인 계정을 구분하는 데 쓰입니다. <b>[게스트로 시작]</b>을 선택하면 개인을 식별하는 정보 없이 익명 사용자 ID만 발급됩니다.</td><td>로그인·인증: Supabase Auth (Supabase Inc. — AWS 아시아태평양 서울 리전) · Google 로그인 (Google LLC)</td></tr>
+        <tr><td>게임 진행 정보 · 프로필</td><td>닉네임(앱 안에서 직접 입력 — 욕설·비속어는 <code>***</code>로 가려짐), 별조각, 완료한 판(1-1 ~ 10-5, 50판), 30일 출석 날짜, 배경 음악 설정, 마지막으로 본 편, 계정 상태(Google/게스트)</td><td><b>기기 안</b>(앱 내부 <code>localStorage</code>) + 로그인/게스트 세션일 때 <b>회사 클라우드</b>(Supabase <code>cloud_saves</code> 테이블 · 위 서울 리전)에 자동 저장</td></tr>
+        <tr><td>광고 관련 정보</td><td><b>Google AdMob 광고 SDK가 포함되어 있습니다.</b> 앱은 화면 상단에 <b>배너 광고 1개</b>를 게재하며, 이용자가 직접 버튼을 누를 때만 <b>보상형 광고</b>(「힌트 +1」 · 「보상 2배」)를 재생합니다. 광고를 요청할 때 Google은 <b>광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보</b> 등을 수집·이용할 수 있습니다. 앱은 <code>com.google.android.gms.permission.AD_ID</code>(광고 ID) 권한과 <code>android.permission.INTERNET</code> 권한을 선언합니다.</td><td>Google AdMob SDK (Google LLC) — 기기 밖(Google 서버)에서 처리</td></tr>
+        <tr><td>결제 정보</td><td><b>앱에는 인앱결제가 없습니다.</b> 별조각 등 게임 재화는 플레이로만 얻으며 현금으로 판매하지 않습니다.</td><td>—</td></tr>
+        <tr><td>온라인 기능</td><td>게스트(익명) 세션으로 진행 상황이 클라우드에 자동 저장되며, Google 로그인을 하면 같은 계정으로 다른 기기에서도 진행 상황을 불러올 수 있습니다. 온라인 랭킹·채팅·친구 기능은 없습니다. 인터넷이 없을 때는 기기에만 저장되는 오프라인 모드로 정상 동작합니다.</td><td>Supabase (Supabase Inc. · 서울 리전)</td></tr>
+      </table>
+      <p class="note">옛 동화 10편 × 5판 = 50판의 가로세로 낱말 퍼즐(300낱말)과 별조각·출석 도장·힌트 등은 게임을 즐기기 위한 <b>게임 내 요소</b>입니다. 현금·실물과 교환되지 않으며, 현금을 걸거나 환전·양도할 수 없습니다. 유료 확률형 아이템은 없습니다.</p>
+
+      <h2>2. 수집 정보의 이용 목적</h2>
+      <ul>
+        <li>게임 기능 제공 및 진행 상황 저장·복원(50판 진행, 별조각, 출석, 프로필, 설정)</li>
+        <li>선택적 Google 로그인 계정 구분 및 기기 간 진행 상황 백업</li>
+        <li>화면 상단 배너 광고 게재, 이용자가 선택한 보상형 광고(힌트 +1 · 보상 2배) 제공, 동의한 지역의 맞춤형 광고 제공, 광고 빈도 제한 및 부정 사용 방지</li>
+        <li>앱 버전 확인(업데이트 안내 — 버전 번호만 조회하며 개인정보를 보내지 않습니다) 및 「다른 깨비 게임」 목록 조회</li>
+      </ul>
+
+      <h2>3. 광고(Google AdMob) 및 동의</h2>
+      <p>앱에는 Google AdMob 광고 SDK(Capacitor AdMob 플러그인 8.5.1, Google Mobile Ads SDK)가 포함되어 있으며, 회사(김효갑 · Kkaebi Ent.)가 발급받은 AdMob 광고 단위로 <b>화면 상단 배너 광고 1개</b>와 <b>이용자가 직접 선택하는 보상형 광고</b>만 게재합니다. 배너는 상태바·디스플레이 컷아웃 안전 영역 아래에 배치되며 게임 조작 화면과 겹치지 않습니다.</p>
+      <p>앱은 <b>자동으로 뜨는 전면광고를 넣지 않습니다(0회).</b> 보상형 광고는 이용자가 「힌트 +1」 또는 「보상 2배」 버튼을 누를 때만 재생되며, 광고를 끝까지 보면 각각 힌트 1회 추가, 판 완성 별조각 2배가 주어집니다. 광고를 불러오지 못하거나 오프라인일 때도 게임은 막히지 않고 계속 플레이할 수 있습니다. 광고가 게재되는 동안 Google은 광고 게재를 위해 광고 ID(기기 식별자)·대략적인 기기 정보·광고 상호작용 정보 등을 수집·이용할 수 있습니다.</p>
+      <ul>
+        <li>Google 개인정보처리방침: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+        <li>Google 광고 설정(맞춤 광고 끄기): <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
+        <li>Google이 파트너 사이트·앱에서 사용하는 정보: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></li>
+      </ul>
+      <p>유럽경제지역(EEA)·영국 등 동의가 필요한 지역에서는 앱 시작 시 Google UMP 동의 양식을 표시하며, 동의하지 않아도 게임은 정상적으로 이용할 수 있습니다(이 경우 비개인화 광고가 표시됩니다). 기기 설정에서 광고 ID를 재설정하거나 삭제할 수도 있습니다.</p>
+
+      <h2>4. 제3자 제공 및 처리 위탁</h2>
+      <p>회사는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 앱 배포·로그인·클라우드 저장·광고를 위해 다음 서비스가 이용됩니다.</p>
+      <ul>
+        <li>Google Play (Google LLC) — 앱 배포·업데이트</li>
+        <li>Google 로그인 (Google LLC) — 이용자가 선택한 경우의 계정 로그인(OAuth)</li>
+        <li>Supabase (Supabase Inc. · AWS 아시아태평양 서울 리전) — 로그인 인증 및 게임 진행 상황 클라우드 저장</li>
+        <li>Google AdMob (Google LLC) — 화면 상단 배너 광고 및 보상형 광고 표시</li>
+        <li>GitHub Pages (GitHub, Inc.) — 업데이트 안내·자사 게임 목록 정적 JSON 파일 조회 (개인정보를 보내지 않음)</li>
+      </ul>
+      <p>법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 관련 법령에 따라 제공될 수 있습니다.</p>
+
+      <h2>5. 아동의 개인정보</h2>
+      <p>본 앱은 만 13세 미만 아동을 주 대상으로 하지 않습니다(Google Play "Designed for Families" 대상 아님). 앱은 별도 회원가입 절차와 개인정보 입력 칸이 없으며(닉네임은 자유롭게 정하는 게임 내 표시 이름입니다), 회사는 만 13세 미만 아동의 개인정보를 알면서 수집하지 않습니다. 보호자가 아동의 정보가 수집되었다고 판단되는 경우 아래 문의처로 연락해 주시면 확인 후 지체 없이 삭제합니다.</p>
+
+      <h2>6. 보관 기간 및 삭제 방법</h2>
+      <ul>
+        <li>기기에 저장된 게임 진행 정보·프로필은 기기 설정 → 애플리케이션 → 깨비 낱말 퍼즐 → 저장공간 → 데이터 삭제, 또는 앱 삭제로 즉시 삭제됩니다. 앱 안 <b>설정 → 처음 화면부터 다시 보기</b>로도 기기의 저장 내용을 지울 수 있습니다.</li>
+        <li>클라우드에 저장된 진행 정보(로그인/게스트 세션)는 아래 문의처로 계정·진행 정보 삭제를 요청하면 본인 확인 후 지체 없이, 늦어도 30일 이내 삭제합니다. Google 계정으로 로그인한 경우 앱을 삭제해도 클라우드 저장본은 남을 수 있으므로 삭제를 원하시면 같은 방법으로 요청해 주세요.</li>
+        <li>광고 관련 정보는 기기 설정 → Google → 광고 메뉴에서 광고 ID를 재설정·삭제할 수 있으며, Google의 정책에 따라 Google이 보관합니다.</li>
+      </ul>
+
+      <h2>7. 이용자의 권리</h2>
+      <p>이용자는 언제든지 자신의 정보에 대한 열람·정정·삭제·처리 정지를 요청할 수 있고, 동의를 철회할 수 있습니다. 기기 설정 → Google → 광고 → 광고 맞춤설정 해제(또는 광고 ID 삭제)로 언제든지 맞춤형 광고를 끌 수 있으며, 앱 데이터 삭제·앱 삭제 또는 클라우드 삭제 요청으로 저장된 정보를 지울 수 있습니다.</p>
+
+      <h2>8. 안전성 확보 조치</h2>
+      <p>게임 진행 정보와 프로필은 기기 내부 앱 전용 저장 공간과 Supabase 클라우드(HTTPS 암호화 연결 · 행 수준 접근 정책으로 본인 데이터만 접근)에 저장됩니다. 앱의 네트워크 통신은 Google 로그인 인증, Supabase 클라우드 저장, Google AdMob 광고 요청, 업데이트 버전 및 자사 게임 목록 확인(HTTPS)뿐입니다.</p>
+
+      <h2>9. 방침의 변경</h2>
+      <p>본 방침이 변경되는 경우 이 페이지에 게시하고 시행일을 갱신합니다. 광고 구성 변경·온라인 기능 추가(예: 할머니·할아버지 구연동화 음성 등 추후 업데이트 기능) 등 새로운 정보 처리가 추가되는 중요한 변경은 게임 내 공지 또는 스토어 설명을 통해 안내합니다.</p>
+
+      <h2>10. 문의처</h2>
+      <ul>
+        <li>운영: Kkaebi Ent. (깨비 엔트)</li>
+        <li>대표: 김효갑</li>
+        <li>주소: 서울특별시 마포구 신수동 41-4 정주빌딩 201호</li>
+        <li>이메일: <a href="mailto:evermediuniform@gmail.com">evermediuniform@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <!-- ============================================================ English -->
+    <section id="en" class="hidden">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective date: December 29, 2026 · Applies to: mobile game <b>Kkaebi Word Puzzle: Story Bag of Old Tales</b> (<span lang="ko">깨비 낱말 퍼즐: 읽어주는 옛 이야기 보따리</span>) · Package <code>com.evermedi.kkaebiwordstory</code></div>
+
+      <p>Kkaebi Ent. ("we", "us") respects your privacy and complies with applicable privacy laws and Google Play policies. This Privacy Policy applies to the mobile game <b>Kkaebi Word Puzzle: Story Bag of Old Tales</b> (package <code>com.evermedi.kkaebiwordstory</code>, the "App").</p>
+
+      <h2>1. Information We Collect</h2>
+      <table>
+        <tr><th>Type</th><th>Details</th><th>Where it is stored / processed</th></tr>
+        <tr><td>Account information</td><td>The App has no separate sign-up. If you choose <b>[G Google 로그인]</b> (Google login) on the first screen, you sign in with your Google account and your <b>Google account identifier (email / account ID)</b> is passed from Google to identify your login account. If you choose <b>[게스트로 시작]</b> (Start as guest), only an anonymous user ID is issued, with no information that identifies you.</td><td>Sign-in/authentication: Supabase Auth (Supabase Inc. — AWS Asia Pacific Seoul region) · Google Sign-In (Google LLC)</td></tr>
+        <tr><td>Game progress and profile</td><td>Nickname (typed inside the App — profanity is masked with <code>***</code>), star pieces, completed stages (1-1 to 10-5, 50 stages), 30-day attendance dates, background music setting, last theme viewed, account mode (Google/guest)</td><td><b>On your device</b> (in-app <code>localStorage</code>) and, when signed in or in a guest session, <b>our cloud</b> (Supabase <code>cloud_saves</code> table, Seoul region) with automatic save</td></tr>
+        <tr><td>Advertising data</td><td><b>The App includes the Google AdMob advertising SDK.</b> The App shows <b>one banner ad</b> at the top of the screen and plays a <b>rewarded ad</b> («+1 Hint» · «Double Reward») only when you tap the button yourself. When an ad is requested, Google may collect and use your <b>advertising ID (device identifier), approximate device information, and ad interaction data</b>. The App declares the <code>com.google.android.gms.permission.AD_ID</code> and <code>android.permission.INTERNET</code> permissions.</td><td>Google AdMob SDK (Google LLC) — processed off-device on Google servers</td></tr>
+        <tr><td>Purchase data</td><td><b>The App has no in-app purchases.</b> Star pieces and other in-game items are earned only by playing and are not sold for real money.</td><td>—</td></tr>
+        <tr><td>Online features</td><td>A guest (anonymous) session automatically saves your progress to the cloud; if you sign in with Google you can restore the same progress on another device. There is no online ranking, chat or friend feature. Without an internet connection the App works in offline mode with on-device saving only.</td><td>Supabase (Supabase Inc. · Seoul region)</td></tr>
+      </table>
+      <p class="note">The 50 crosswords (10 old tales × 5 stages, 300 words), star pieces, attendance stamps and hints are <b>in-game elements</b>. They have no cash value, cannot be exchanged for money or goods, and cannot be bet, cashed out or transferred. There are no paid randomized items.</p>
+
+      <h2>2. How We Use Information</h2>
+      <ul>
+        <li>To provide game features and save/restore progress (50 stages, star pieces, attendance, profile, settings)</li>
+        <li>To identify an optional Google login account and back up progress across devices</li>
+        <li>To serve the top banner ad, provide the rewarded ads you choose to watch (+1 Hint · Double Reward), provide personalized ads where consented, limit ad frequency and prevent abuse</li>
+        <li>To check the app version for update notices (only the version number is read; no personal information is sent) and to load the list of our other games</li>
+      </ul>
+
+      <h2>3. Advertising (Google AdMob) and Consent</h2>
+      <p>The App includes the Google AdMob advertising SDK (Capacitor AdMob plugin 8.5.1, Google Mobile Ads SDK) and serves only <b>one banner ad at the top of the screen</b> plus <b>rewarded ads that you choose to watch</b>, using AdMob ad units issued to the developer (김효갑 · Kkaebi Ent.). The banner is placed below the status bar / display cutout safe area and does not overlap the game controls.</p>
+      <p>The App has <b>no automatic interstitial ads (0 times)</b>. A rewarded ad plays only when you tap «+1 Hint» or «Double Reward»; after watching it to the end you receive one extra hint or double the clear reward star pieces. Even when an ad cannot be loaded or you are offline, the game never blocks and you can keep playing. While an ad is displayed, Google may collect and use advertising ID (device identifier), approximate device information and ad interaction data.</p>
+      <ul>
+        <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+        <li>Google Ads Settings (opt out of personalized ads): <a href="https://adssettings.google.com" target="_blank" rel="noopener">https://adssettings.google.com</a></li>
+        <li>How Google uses information from partner sites and apps: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a></li>
+      </ul>
+      <p>In regions that require consent such as the EEA and the UK, the App shows a Google UMP consent form at startup, and you can still play the game normally if you decline (non-personalized ads will be shown). You can also reset or delete your advertising ID in your device settings.</p>
+
+      <h2>4. Third-Party Provision and Processing</h2>
+      <p>We do not sell or provide personal information to third parties. The following services are used for app distribution, sign-in, cloud saving and advertising.</p>
+      <ul>
+        <li>Google Play (Google LLC) — app distribution and updates</li>
+        <li>Google Sign-In (Google LLC) — optional account login (OAuth)</li>
+        <li>Supabase (Supabase Inc. · AWS Asia Pacific Seoul region) — authentication and cloud save of game progress</li>
+        <li>Google AdMob (Google LLC) — top banner advertising and rewarded ads</li>
+        <li>GitHub Pages (GitHub, Inc.) — static JSON files for update notices and our game list (no personal information is sent)</li>
+      </ul>
+      <p>Information may be provided where required by law through lawful procedures such as a request from an investigative authority.</p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>The App is not primarily directed to children under 13 (not a "Designed for Families" app on Google Play). The App has no separate sign-up and no personal information input fields (the nickname is a freely chosen in-game display name), and we do not knowingly collect personal information from children under 13. If a guardian believes a child's information has been collected, please contact us below and we will delete it without delay after verification.</p>
+
+      <h2>6. Retention and Deletion</h2>
+      <ul>
+        <li>Game progress and profile stored on your device are deleted immediately when you clear data (Settings → Apps → Kkaebi Word Puzzle → Storage → Clear data) or uninstall the App. You can also erase on-device data via <b>Settings → 처음 화면부터 다시 보기</b> (Start again from the first screen) in the App.</li>
+        <li>For progress stored in the cloud (signed-in or guest session), request deletion of your account/progress at the contact address below and we will delete it without delay after identity verification, and in any case within 30 days. If you signed in with Google, the cloud copy may remain after uninstalling the App; request deletion in the same way.</li>
+        <li>Advertising data can be reset or deleted via Settings → Google → Ads on your device and is retained by Google in accordance with Google's policies.</li>
+      </ul>
+
+      <h2>7. Your Rights</h2>
+      <p>You may request access, correction, deletion or suspension of processing of your information at any time and may withdraw consent. You can turn off personalized ads at any time via Settings → Google → Ads → Opt out of Ads Personalization (or delete your advertising ID), and erase stored information by clearing app data, uninstalling the App, or requesting cloud deletion.</p>
+
+      <h2>8. Security Measures</h2>
+      <p>Game progress and profile are stored in the app-private storage on your device and in the Supabase cloud (HTTPS-encrypted connections, row-level security so that you can access only your own data). The App's network communication is limited to Google sign-in authentication, Supabase cloud saving, Google AdMob ad requests, and update / game-list checks over HTTPS.</p>
+
+      <h2>9. Changes to this Policy</h2>
+      <p>If this Policy changes, we will post it on this page and update the effective date. Important changes that introduce new processing (such as changes to ad configuration or online features, e.g. future narration-voice updates) will be announced in-game or in the store description.</p>
+
+      <h2>10. Contact Us</h2>
+      <ul>
+        <li>Operator: Kkaebi Ent.</li>
+        <li>Representative: Kim Hyo-gap (김효갑)</li>
+        <li>Address: 201, Jeongju Building, 41-4 Sinsu-dong, Mapo-gu, Seoul, Republic of Korea</li>
+        <li>Email: <a href="mailto:evermediuniform@gmail.com">evermediuniform@gmail.com</a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var ko = document.getElementById('ko'), en = document.getElementById('en');
+    var bk = document.getElementById('btnKo'), be = document.getElementById('btnEn');
+    function show(lang) {
+      var isKo = lang !== 'en';
+      ko.classList.toggle('hidden', !isKo);
+      en.classList.toggle('hidden', isKo);
+      bk.classList.toggle('on', isKo);
+      be.classList.toggle('on', !isKo);
+    }
+    bk.addEventListener('click', function () { show('ko'); });
+    be.addEventListener('click', function () { show('en'); });
+    show((navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  })();
+</script>
+</body>
+</html>
